@@ -1,0 +1,4 @@
+R3E7 B in [1, 8], 27 B <= C <= 5305/192 B, L <= 2681/24 B, L <= 128: |S| = 74
+  pc ELIM ACL: 5
+  pt ELIM ACL: 10
+pieces 5, points 10, not ELIM 0 (CS-PRODUCT 0, OPEN 0), certifier groups 0

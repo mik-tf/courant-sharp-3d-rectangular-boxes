@@ -1,0 +1,12 @@
+case pt B=48/5 C=1748/5 L=437/1 k=15 d=2 states: (1,3,1) (7,2,1)
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.075) w = [-0.001953,-0.001465] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.094) w = [-0.001465,-0.000977] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.147) w = [-0.000977,-0.000488] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.174) w = [-0.000488,0.000000] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.174) w = [0.000000,0.000488] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.147) w = [0.000488,0.000977] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.094) w = [0.000977,0.001465] [1.000000,1.000000]
+FAIL depth 12 N 256 M 15 (clusters 14, undecided FK cap 1.075) w = [0.001465,0.001953] [1.000000,1.000000]
+parameter boxes 3062, certified leaves 1524, FAILED 8
+max certified M = 15 (k = 15), deepest leaf 12, finest N 256
+NOT CERTIFIED

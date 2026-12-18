@@ -1,0 +1,12 @@
+R2D7 B in [1, 8] (all sigma), 2D FK cutoff at bmax 250.00, nmax 16 mmax 16
+degenerate values: 513  [('CS-PRODUCT', 8), ('FK', 495), ('OPEN', 6), ('SEP', 4)]
+  OPEN B=1 L2=10 k=5 E=[(1, 3), (3, 1)]
+  OPEN B=1 L2=13 k=7 E=[(2, 3), (3, 2)]
+  OPEN B=1 L2=17 k=9 E=[(1, 4), (4, 1)]
+  SEP B=15/8 L2=143/8 k=7 E=[(1, 3), (4, 1)]
+  OPEN B=4 L2=20 k=5 E=[(2, 2), (4, 1)]
+  SEP B=35/8 L2=323/8 k=10 E=[(1, 3), (6, 1)]
+  OPEN B=16/3 L2=91/3 k=7 E=[(3, 2), (5, 1)]
+  SEP B=6 L2=55 k=12 E=[(1, 3), (7, 1)]
+  OPEN B=7 L2=32 k=6 E=[(2, 2), (5, 1)]
+  SEP B=7 L2=64 k=13 E=[(1, 3), (6, 2)]

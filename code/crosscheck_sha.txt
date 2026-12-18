@@ -1,0 +1,21 @@
+manifest results/band/SHA256SUMS files=66
+manifest results/box/SHA256SUMS files=87
+ok code/courant3d_pass6_nodal_fk_cert.c 29c380e86c3df5cc
+ok code/courant3d_pass7_nodal_fk_cert.c cd21e6f942b7283d
+ok code/courant3d_pass2_prefilter.c 108b6a67c4783958
+ok code/courant3d_pass4.py 9f8733e6ad4ead3a
+ok code/courant3d_pass5.py 539fb5dad15aa64e
+ok code/courant3d_pass6.py ded246e5302904de
+ok code/courant3d_pass7.py 00a19bfe9cbad9cb
+ok results/band/r2d.txt 4a5f5a81e02cc49b
+ok results/band/r3e2.txt 2cf39f9225d8e1fc
+ok results/band/r3s6.txt 932b30cdc8bcf77c
+ok results/band/cert3_O2.txt 4143d00a2149f20b
+ok results/band/cert4_O2.txt 510caf6bffa6ec84
+ok results/band/cert4b_O2.txt ddefe9c15bb51602
+ok results/box/r2d7.txt d76abcf4df9a597c
+ok results/box/r3s7_bands.txt 7bd653a9a3434606
+ok results/box/jobs.cert 60084d59293c4e6f
+ok results/box/cert_summary.txt a566da72dd12b1cd
+ok results/box/SHA256SUMS d6acc840636530f9
+pinned=18 bad=0

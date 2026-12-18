@@ -1,0 +1,13 @@
+R3E7 B in [1, 8], 19 B <= C <= 20 B, L <= 1033/12 B, L <= 141: |S| = 87
+  pc ELIM ACL: 136
+  pc ELIM ATL: 22
+  pc ELIM ATL+GCD: 45
+  pc ELIM CC: 2
+  pc ELIM FK: 14
+  pt ELIM ACL: 105
+  pt ELIM ATL: 9
+  pt ELIM ATL+GCD: 25
+  pt ELIM CC: 3
+  pt ELIM FK: 69
+  pt ELIM GCD-Courant: 17
+pieces 219, points 228, not ELIM 0 (CS-PRODUCT 0, OPEN 0), certifier groups 0

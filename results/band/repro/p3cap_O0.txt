@@ -1,0 +1,4 @@
+case cap B=8/1 C=13/1 L=85/1 k=18 d=3 states: (1,2,2) (5,1,2) (8,1,1)
+parameter boxes 105, certified leaves 54, FAILED 0
+max certified M = 17 (k = 18), deepest leaf 6, finest N 32
+CERTIFIED: mu <= M_cert < k, NOT Courant sharp

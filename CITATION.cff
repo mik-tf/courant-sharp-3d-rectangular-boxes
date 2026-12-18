@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Courant-Sharp Dirichlet Eigenvalues of Three-Dimensional Rectangular Boxes: A Complete Classification with Certified Regions and a Lean 4 Assembly"
+type: article
+authors:
+  - family-names: Perreault
+    given-names: Michaël
+    orcid: "https://orcid.org/0009-0003-0017-7658"
+    affiliation: "Independent researcher"
+date-released: "2026-12-18"
+version: "1.0"
+repository-code: "https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes"
+license: CC-BY-4.0
+keywords:
+  - "Courant nodal domain theorem"
+  - "Courant-sharp eigenvalues"
+  - "Dirichlet Laplacian"
+  - "rectangular box"
+  - "nodal domains"
+  - "Faber-Krahn inequality"
+  - "computer-assisted proof"
+  - "interval arithmetic"
+  - "Lean 4"

@@ -1,0 +1,15 @@
+R3E7 B in [1, 8], 13 B <= C <= 14 B, L <= 775/12 B, L <= 156: |S| = 90
+  pc ELIM ACL: 273
+  pc ELIM ATL: 44
+  pc ELIM ATL+GCD: 110
+  pc ELIM CC: 9
+  pc ELIM FK: 53
+  pc ELIM GCD-Courant: 7
+  pt ELIM ACL: 192
+  pt ELIM ATL: 21
+  pt ELIM ATL+GCD: 82
+  pt ELIM CC: 6
+  pt ELIM FK: 173
+  pt ELIM GCD-Courant: 24
+  pt OPEN none: 1
+pieces 496, points 499, not ELIM 1 (CS-PRODUCT 0, OPEN 1), certifier groups 1

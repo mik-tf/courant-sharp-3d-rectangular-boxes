@@ -1,0 +1,43 @@
+R3E B in [8, 35], C <= 41/10 B, L <= 81/4 B: |S| = 189
+ZSPLIT groups (E, k) for the nodal certifier: 0
+  pc ELIM ACL: 14649
+  pc ELIM ATL: 2100
+  pc ELIM ATL+GCD: 18479
+  pc ELIM CC: 15566
+  pc ELIM FK: 23041
+  pc ELIM GCD-Courant: 7982
+  pt CS-PRODUCT product: 6
+  pt ELIM ACL: 1261
+  pt ELIM ATL: 579
+  pt ELIM ATL+GCD: 1824
+  pt ELIM AXIS: 38
+  pt ELIM CC: 1274
+  pt ELIM FK: 25631
+  pt ELIM GCD-Courant: 5794
+  pt OPEN none: 317
+pieces 81817, points 36724, NOT ELIMINATED 323 (written to r3e2_bad.txt)
+   ('pt', 'CS-PRODUCT', (Fraction(8, 1), Fraction(8, 1), Fraction(41, 1), 5, ((1, 1, 2), (1, 2, 1), (5, 1, 1))))
+   ('pt', 'OPEN', (Fraction(8, 1), Fraction(8, 1), Fraction(65, 1), 15, ((1, 2, 2), (5, 1, 2), (5, 2, 1), (7, 1, 1))))
+   ('pt', 'OPEN', (Fraction(8, 1), Fraction(35, 3), Fraction(239, 3), 17, ((1, 2, 2), (5, 1, 2), (6, 2, 1))))
+   ('pt', 'OPEN', (Fraction(8, 1), Fraction(13, 1), Fraction(85, 1), 18, ((1, 2, 2), (5, 1, 2), (8, 1, 1))))
+   ('pt', 'OPEN', (Fraction(8, 1), Fraction(23, 1), Fraction(104, 1), 18, ((2, 1, 2), (3, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(8, 1), Fraction(24, 1), Fraction(105, 1), 17, ((1, 1, 2), (3, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(65, 8), Fraction(77, 3), Fraction(2755, 24), 20, ((2, 1, 2), (4, 3, 1), (9, 1, 1))))
+   ('pt', 'OPEN', (Fraction(65, 8), Fraction(80, 3), Fraction(2779, 24), 19, ((1, 1, 2), (4, 3, 1), (9, 1, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(20, 1), Fraction(105, 1), 19, ((2, 3, 1), (4, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(67, 3), Fraction(322, 3), 18, ((2, 3, 1), (3, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(24, 1), Fraction(109, 1), 17, ((2, 1, 2), (2, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(25, 1), Fraction(110, 1), 16, ((1, 1, 2), (2, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(77, 3), Fraction(347, 3), 19, ((2, 1, 2), (3, 3, 1), (9, 1, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(80, 3), Fraction(350, 3), 18, ((1, 1, 2), (3, 3, 1), (9, 1, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(104, 3), Fraction(455, 3), 25, ((2, 1, 2), (6, 3, 1), (9, 2, 1))))
+   ('pt', 'OPEN', (Fraction(9, 1), Fraction(107, 3), Fraction(458, 3), 24, ((1, 1, 2), (6, 3, 1), (9, 2, 1))))
+   ('pt', 'OPEN', (Fraction(75, 8), Fraction(32, 1), Fraction(1131, 8), 23, ((2, 1, 2), (5, 3, 1), (10, 1, 1))))
+   ('pt', 'OPEN', (Fraction(75, 8), Fraction(33, 1), Fraction(1139, 8), 22, ((1, 1, 2), (5, 3, 1), (10, 1, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(16, 1), Fraction(517, 5), 20, ((1, 2, 2), (1, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(88, 5), Fraction(105, 1), 19, ((1, 3, 1), (5, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(103, 5), Fraction(108, 1), 18, ((1, 3, 1), (4, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(344, 15), Fraction(331, 3), 17, ((1, 3, 1), (3, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(123, 5), Fraction(112, 1), 16, ((1, 3, 1), (2, 1, 2), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(128, 5), Fraction(113, 1), 15, ((1, 1, 2), (1, 3, 1), (7, 2, 1))))
+   ('pt', 'OPEN', (Fraction(48, 5), Fraction(153, 5), Fraction(133, 1), 20, ((1, 1, 2), (4, 3, 1), (8, 2, 1))))

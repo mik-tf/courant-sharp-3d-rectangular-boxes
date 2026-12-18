@@ -1,0 +1,4 @@
+job 1 CERTIFIED M=21 k=22 boxes=601 leaves=302 failed=0 O0==O2 yes ok
+job 3 CERTIFIED M=7 k=8 boxes=63 leaves=33 failed=0 O0==O2 yes ok
+job 7 CERTIFIED M=4 k=5 boxes=4989 leaves=2496 failed=0 O0==O2 yes ok
+sample=3 bad=0

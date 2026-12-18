@@ -1,0 +1,11 @@
+R3E7 B in [1, 8], 22 B <= C <= 23 B, L <= 575/6 B, L <= 122: |S| = 75
+  pc ELIM ACL: 61
+  pc ELIM ATL: 3
+  pc ELIM ATL+GCD: 2
+  pc ELIM FK: 2
+  pt ELIM ACL: 43
+  pt ELIM ATL: 1
+  pt ELIM ATL+GCD: 4
+  pt ELIM FK: 24
+  pt ELIM GCD-Courant: 2
+pieces 68, points 74, not ELIM 0 (CS-PRODUCT 0, OPEN 0), certifier groups 0

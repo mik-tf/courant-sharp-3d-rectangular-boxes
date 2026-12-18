@@ -1,0 +1,7 @@
+('pt', 'OPEN', ((1, 1, 2), (2, 5, 1), (5, 2, 1)), 18, (Fraction(1, 1), Fraction(9, 1), Fraction(38, 1)))
+('pt', 'OPEN', ((1, 2, 2), (2, 1, 2), (3, 5, 1), (5, 3, 1)), 22, (Fraction(1, 1), Fraction(29, 3), Fraction(131, 3)))
+('pt', 'OPEN', ((1, 1, 2), (6, 3, 1), (7, 1, 1)), 25, (Fraction(13, 8), Fraction(16, 1), Fraction(533, 8)))
+('pt', 'OPEN', ((2, 1, 2), (3, 5, 1), (7, 1, 1)), 25, (Fraction(5, 3), Fraction(15, 1), Fraction(197, 3)))
+('pt', 'OPEN', ((1, 1, 2), (3, 5, 1), (7, 1, 1)), 24, (Fraction(5, 3), Fraction(16, 1), Fraction(200, 3)))
+('pt', 'OPEN', ((1, 1, 2), (3, 5, 1), (6, 3, 1)), 25, (Fraction(27, 16), Fraction(97, 6), Fraction(3233, 48)))
+('pt', 'OPEN', ((1, 1, 2), (3, 5, 1), (8, 1, 1)), 28, (Fraction(55, 24), Fraction(21, 1), Fraction(2095, 24)))

@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CourantBoxes.digests_wellFormed",
+    "CourantBoxes.below_of_cs",
+    "CourantBoxes.classification",
+    "CourantBoxes.needle_classification",
+    "CourantBoxes.slab_classification",
+    "CourantBoxes.cube_classification",
+    "CourantBoxes.needle_threshold",
+    "CourantBoxes.consistency",
+    "CourantBoxes.family_xyz",
+    "CourantBoxes.xyz_family",
+    "CourantBoxes.below_iff_family",
+    "CourantBoxes.family_needle",
+    "CourantBoxes.family_slab",
+    "CourantBoxes.sq_mono",
+    "CourantBoxes.lin_le_sq",
+    "CourantBoxes.lin_mono",
+    "CourantBoxes.one_le_sq",
+    "CourantBoxes.sq_succ",
+    "CourantBoxes.below_iff_xyz",
+    "CourantBoxes.box_lt",
+    "CourantBoxes.cell_cover",
+    "CourantBoxes.cell_unique",
+    "CourantBoxes.certified_cover",
+    "CourantBoxes.rat_cell_cover",
+    "CourantBoxes.rat_cells_disjoint"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

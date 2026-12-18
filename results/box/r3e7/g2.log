@@ -1,0 +1,19 @@
+R3E7 B in [1, 8], 2 B <= C <= 3 B, L <= 88/3 B, L <= 118: |S| = 98
+  pc CS-PRODUCT product: 1
+  pc ELIM ACL: 1076
+  pc ELIM ATL: 109
+  pc ELIM ATL+GCD: 1087
+  pc ELIM CC: 831
+  pc ELIM FK: 1277
+  pc ELIM GCD-Courant: 303
+  pc OPEN none: 1
+  pt CS-PRODUCT product: 4
+  pt ELIM ACL: 245
+  pt ELIM ATL: 46
+  pt ELIM ATL+GCD: 328
+  pt ELIM AXIS: 4
+  pt ELIM CC: 186
+  pt ELIM FK: 1490
+  pt ELIM GCD-Courant: 313
+  pt OPEN none: 45
+pieces 4685, points 2661, not ELIM 51 (CS-PRODUCT 5, OPEN 46), certifier groups 46

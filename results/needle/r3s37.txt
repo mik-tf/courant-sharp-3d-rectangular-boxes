@@ -1,0 +1,5 @@
+B_R2 exact ~ 36.930077; band theorem usable: True
+R3S gamma in [1, 66], B > 37, depth 9
+cells certified by FK: 24434 (max need 36.9990)
+cells certified by the band theorem: 206
+OPEN cells: 0

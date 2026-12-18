@@ -1,0 +1,6 @@
+R3S6 B > 8 depth 9: FK cells 44538 (max need 8.0000), band cells 1606, OPEN 156562
+open: gamma in [1.0000, 4.0586], s in [8.0000, 20.2344], max need 34.5510
+
+real	1m42.920s
+user	1m41.205s
+sys	0m0.094s

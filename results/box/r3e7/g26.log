@@ -1,0 +1,6 @@
+R3E7 B in [1, 8], 26 B <= C <= 27 B, L <= 1327/12 B, L <= 132: |S| = 82
+  pc ELIM ACL: 32
+  pt ELIM ACL: 36
+  pt ELIM AXIS: 1
+  pt ELIM FK: 8
+pieces 32, points 45, not ELIM 0 (CS-PRODUCT 0, OPEN 0), certifier groups 0

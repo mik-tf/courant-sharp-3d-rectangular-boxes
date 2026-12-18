@@ -1,0 +1,13 @@
+slab K = 65: e <= 0.248069, tail start T <= 12
+  OPEN t in [8299/2048, 2075/512]
+  OPEN t in [4149/1024, 8299/2048]
+  OPEN t in [8297/2048, 4149/1024]
+  OPEN t in [1037/256, 8297/2048]
+  OPEN t in [8295/2048, 1037/256]
+  OPEN t in [4147/1024, 8295/2048]
+  OPEN t in [8293/2048, 4147/1024]
+  OPEN t in [2073/512, 8293/2048]
+  OPEN t in [8291/2048, 2073/512]
+  OPEN t in [4145/1024, 8291/2048]
+certified cells: 99, min margin 0.000116, OPEN: 93
+SLAB K=65: FAIL

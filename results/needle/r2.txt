@@ -1,0 +1,2 @@
+R2: 2D reduction, sigma = (L - C)/B >= 9; c_hi = 0.543246, a = 0.242131, analytic tail from sigma = 69
+R2 certified on [9, 69] with step 1/64: B_R2 = 36.9301 (attained on sigma in [577/64, 289/32])
