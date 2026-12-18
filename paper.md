@@ -24,7 +24,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Courant nodal domain theorem; Courant-sharp eigenvalues; Dirichlet Laplacian; rectangular box; nodal domains; Faber-Krahn inequality; computer-assisted proof; interval arithmetic; Lean 4.
 
-*Version 1.0, 2026-12-18. This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 1.0.1, 2026-12-18. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -797,7 +797,7 @@ Theorem A covers every rectangular box in $\mathbb{R}^3$ with real side ratios $
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes; the archived DOI is added in version 1.0.1. The repository contains:
+The code and data are archived at https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes (DOI: 10.5281/zenodo.25399120). The repository contains:
 
 - `code/`: the scripts and the two certifiers. The file names carry the order in which the scripts were written; their roles are: `courant3d_pass6_nodal_fk_cert.c` and `courant3d_pass7_nodal_fk_cert.c`, the band and box certifiers (Section 3); `courant3d_pass5.py`, the slab check (`slabx`, Section 5) and needle exact covers (`r2x`, `r3s`, Section 4); `courant3d_pass6.py`, the band planar check, cover and sweep (Section 6); `courant3d_pass7.py`, the box sweep and planar values for $1\le B\le 8$ (Section 7); `courant3d_pass2.py` to `courant3d_pass4.py` with `courant3d_pass2_prefilter.c`, the planar certificate (`r2`, Section 4) and earlier sweeps, plus `courant3d_pass4.py window`, a numerical cross-check of the window lemma not used in the proof; `courant3d_pass3_atl_check.py`, a random numerical cross-check of the transverse lemma, also not used in any proof.
 - `results/needle/`: the planar certificate (`r2.txt`, `r2x.txt`), the $p\ge2$ needle cover (`r3s37.txt`) and `SHA256SUMS`.

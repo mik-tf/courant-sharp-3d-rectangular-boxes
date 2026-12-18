@@ -1,6 +1,6 @@
 {
   "title": "Courant-Sharp Dirichlet Eigenvalues of Three-Dimensional Rectangular Boxes: A Complete Classification with Certified Regions and a Lean 4 Assembly",
-  "version": "1.0",
+  "version": "1.0.1",
   "upload_type": "publication",
   "publication_type": "preprint",
   "description": "A complete classification of the Courant-sharp Dirichlet eigenvalues of every rectangular box in three dimensions. Up to similarity the box is (0,1)x(0,b)x(0,c) with 1 >= b >= c, and pi^2 L is Courant-sharp if and only if L is the level of a state in one of six explicit families, equivalently if and only if some state at level L is a product state whose index equals mnp. Sufficiency is an exact counting lemma. Necessity splits the parameter plane into a needle, a slab, a band and a compact box, each closed by Faber-Krahn bounds, nodal domain bounds for degenerate eigenspaces, exact rational sweeps over resonance lines and two interval nodal certifiers in C99 with a written IEEE error budget. The cube gives exactly lambda_1 and lambda_2. The logical assembly is checked in a standalone Lean 4 development with no Mathlib, no sorry and only the standard axioms, and each certificate file is bound to it by a SHA-256 digest.",

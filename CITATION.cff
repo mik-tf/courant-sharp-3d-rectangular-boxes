@@ -8,7 +8,8 @@ authors:
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
 date-released: "2026-12-18"
-version: "1.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25399120"
 repository-code: "https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes"
 license: CC-BY-4.0
 keywords:

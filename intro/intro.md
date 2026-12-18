@@ -24,7 +24,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Courant nodal domain theorem; Courant-sharp eigenvalues; Dirichlet Laplacian; rectangular box; nodal domains; computer-assisted proof; Lean 4.
 
-*Version 1.0, 2026-12-18. This work is licensed under CC BY 4.0.*
+*Version 1.0.1, 2026-12-18. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0.*
 
 # The question {#sec.question}
 

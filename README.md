@@ -2,7 +2,9 @@
 
 A complete classification of the Courant-sharp Dirichlet eigenvalues of every rectangular box in three dimensions. The proof combines analytic lemmas (Faber-Krahn bounds and nodal domain bounds for degenerate eigenspaces) with exact rational sweeps, two interval nodal certifiers in C99 and a standalone Lean 4 assembly of the case split.
 
-Version 1.0, 2026-12-18. The archived DOI is added in version 1.0.1.
+Version 1.0.1, 2026-12-18. The archived DOI is added in version 1.0.1.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25399120.svg)](https://doi.org/10.5281/zenodo.25399120)
 
 ## Main Result
 
