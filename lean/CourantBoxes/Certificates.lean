@@ -23,11 +23,11 @@ namespace CourantBoxes
 /-- SHA-256 digests of the certificate artifacts, as 256-bit numbers. -/
 def digests : List (String × Nat) :=
   [ ("code/courant3d_pass6_nodal_fk_cert.c",
-      0x29c380e86c3df5cc32a85f077f1125224e567b4d9cb9e528c93f13eb661d959e),
+      0x8f9edfa2d1fabd422e83209dfa9f8f4a23a0f535af79475fba64837d3deaf97a),
     ("code/courant3d_pass7_nodal_fk_cert.c",
-      0xcd21e6f942b7283d3b4918eb29646af2a06b96eb29ea6fedfcf5696903bd28e7),
+      0xee243c252302a6d07e399e53362adca222ef86d5c01a7eb8ca4ff99deacee394),
     ("code/courant3d_pass2_prefilter.c",
-      0x108b6a67c47839585233071022ad6d6b597b9caeebb62369459a7ac99a4076d0),
+      0xf36c2054030655e8bb6217494087ee4a30699285a0376791b8bcf788f19ba74d),
     ("code/courant3d_pass4.py",
       0x9f8733e6ad4ead3aaced6f02eb457c7c812340d67dadedf5374587e16260fe19),
     ("code/courant3d_pass5.py",
@@ -43,11 +43,11 @@ def digests : List (String × Nat) :=
     ("results/band/r3s6.txt",
       0x932b30cdc8bcf77c78e90dec0f718853871e824d50cb1924b8e330c614fa054d),
     ("results/band/cert3_O2.txt",
-      0x4143d00a2149f20bde307bf3cae8df36be5fe60f2f354b900d3753058b2dedd2),
+      0x800707629fc59402fa4e9558d894817e527444ff0d83f2ca71087c7bccc6a893),
     ("results/band/cert4_O2.txt",
-      0x510caf6bffa6ec841157b03c3ae6457c617c8d40b9c87324ea928d44753a303d),
+      0x812c1bc638336d5439b35424248d405a1d0b2c2776b9a7ba7ed266dd4d68eb77),
     ("results/band/cert4b_O2.txt",
-      0xddefe9c15bb516029b79b0beee4cf6867e8c940dade6cf5fa8308d88f8293a6e),
+      0x46b23bbd4c70a4ef94af9ee30d1617494693b385409d8eba34597dacd4c000bc),
     ("results/box/r2d7.txt",
       0xd76abcf4df9a597cb497519e9364dab20fbfbe1c484d0ea361affda4c70b62fd),
     ("results/box/r3s7_bands.txt",
@@ -55,9 +55,9 @@ def digests : List (String × Nat) :=
     ("results/box/jobs.cert",
       0x60084d59293c4e6f509c65e8be99d3bd3d78d3da809734e1d66ad7865c2e403e),
     ("results/box/cert_summary.txt",
-      0xa566da72dd12b1cd6fc3c422b7232686494b4402f2ce9fc30fdc7f82971e8c12),
+      0xff92035093989e15946514d253407a6e4ea600dbfd1dab81d1ae796150fcc265),
     ("results/box/SHA256SUMS",
-      0xd6acc840636530f9b2532beed065cfac6c93b431cd9128ad4a2fe640fe9afb5f) ]
+      0x7e9d6f5fbe0c9e99d860057bf0c13e7d75e8c5afe1787095d9d00d8d2b6da0a2) ]
 
 /-- The digest table is well formed: eighteen entries, every digest fits in 256 bits, and the
 digests are pairwise distinct. -/

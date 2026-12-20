@@ -7,11 +7,12 @@ authors:
     given-names: Michaël
     orcid: "https://orcid.org/0009-0003-0017-7658"
     affiliation: "Independent researcher"
-date-released: "2026-12-18"
-version: "1.0.1"
+date-released: "2026-12-20"
+version: "2.0"
 doi: "10.5281/zenodo.25399120"
 repository-code: "https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes"
 license: CC-BY-4.0
+abstract: "A complete classification of the Courant-sharp Dirichlet eigenvalues of every rectangular box in three dimensions by six explicit families, combining analytic lemmas, exact rational sweeps, two standalone zero-libm hardware directed-rounding C99 nodal certifiers, and a standalone Lean 4 assembly for rational parameters. Version 2.0 corrects 1 statement of version 1.0.1; see the Version history."
 keywords:
   - "Courant nodal domain theorem"
   - "Courant-sharp eigenvalues"

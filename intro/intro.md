@@ -2,7 +2,7 @@
 title: "Which Tones of a Box Divide It Most: An Introduction to the Courant-Sharp Classification for Three-Dimensional Rectangular Boxes"
 description: "A companion introduction to the complete classification of Courant-sharp Dirichlet eigenvalues of rectangular boxes in three dimensions."
 author: "Michaël Perreault"
-date: "2026-12-18"
+date: "2026-12-20"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -24,7 +24,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **Keywords.** Courant nodal domain theorem; Courant-sharp eigenvalues; Dirichlet Laplacian; rectangular box; nodal domains; computer-assisted proof; Lean 4.
 
-*Version 1.0.1, 2026-12-18. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0.*
+*Version 2.0, 2026-12-20. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0.*
 
 # The question {#sec.question}
 
@@ -100,8 +100,10 @@ This is the Lean 4 theorem `classification` of the research paper, checked by th
 
 1. **Counting.** An exact lemma shows that the index of a level is at least $mnp$ for each of its states, with equality exactly when three linear inequalities hold, and these inequalities give the six families (Section 2).
 2. **Tools.** A set of bounds on the number of pieces of a sum of product vibrations, each proved by cutting the box and reducing to one or two dimensions (Section 3).
-3. **Regions.** The plane of shapes is split into a needle $B>37$, a slab $C>66B$, a band $8<B\le37$ and a compact box. Each is closed by Faber-Krahn bounds over exact rational cells, exact sweeps with the tools, and two interval certifiers for the cases no tool closes (Sections 4 to 7).
-4. **Assembly.** A Lean 4 development joins the regions and the counting lemma into the final statement (Section 8).
+3. **Regions.** The plane of shapes is split into a needle $B>37$, a slab $C>66B$, a band $8<B\le37$ and a compact box. Each is closed by Faber-Krahn bounds over exact rational cells, exact sweeps with the tools, and two directed-rounding interval certifiers for the cases no tool closes (Sections 4 to 7).
+4. **Assembly.** A Lean 4 development joins the regions and the counting lemma into the final statement for rational side ratios (Section 8).
+
+The four parameter regions and the six Courant-sharp families are mapped together in Figure 1 below.
 
 \begin{figure}[H]
 \centering
@@ -113,11 +115,11 @@ Figure 1 shows the plane of shapes, with $B$ across and $C$ up, so the cube sits
 
 # Trusting the numbers {#sec.trust}
 
-All covers, sweeps and planar checks use exact rational arithmetic, while the two nodal certifiers use IEEE binary64 interval arithmetic compiled without fused multiply-add, with an explicit operation-by-operation rounding margin of $10^{-9}$ per step (under standard binary64 $\cos$ accuracy on bounded arguments up to $19\pi$), rerun with and without compiler optimisation with byte-identical outputs. The needle proves the window bound analytically, derives the large-parameter tails, and closes the remaining compact region with $24434$ Faber-Krahn rational cells and $206$ band-reduction cells. The slab closes with $175$ rational cells. The band checks $731$ planar values and sweeps the three-dimensional box in $81817$ pieces and $36724$ crossing points, with $317$ open points closed by the band certifier. The compact box checks $513$ planar values and certifies $386$ groups of hard cases. Every pinned output carries a SHA-256 digest recorded by the Lean development, which has $27$ theorems in $569$ lines, builds in seconds and is rechecked from scratch by an independent checker.
+All covers, sweeps and planar checks use exact rational arithmetic, while the two nodal certifiers are standalone zero-`libm` C99 programs using hardware SSE2 directed rounding (`FE_UPWARD`), compiled without fused multiply-add (`FMA=0`), with zero `libm.so.6` linkage and byte-identical outputs at optimization levels `-O0` and `-O2`. The needle proves the window bound analytically, derives the large-parameter tails, and closes the remaining compact region with $24434$ Faber-Krahn rational cells and $206$ band-reduction cells. The slab closes with $175$ rational cells. The band checks $731$ planar values and sweeps the three-dimensional box in $81817$ pieces and $36724$ crossing points, with $317$ open points closed by the band certifier. The compact box checks $513$ planar values and certifies $386$ groups of hard cases. Every pinned output carries a SHA-256 digest recorded by the Lean development, which has $27$ theorems in $569$ lines, builds in seconds and is rechecked from scratch by an independent checker.
 
-# What next {#sec.next}
+# Concluding remarks {#sec.concluding}
 
-Natural next cases are boxes with Neumann or mixed walls, and other shapes whose vibrations separate, such as cylinders, where products of sines are replaced by products of Bessel functions and sines.
+Together, the exact counting lemma, the degenerate-eigenspace nodal bounds, the rational region covers, the zero-`libm` directed-rounding certifiers and the standalone Lean 4 assembly settle the Courant-sharp Dirichlet classification across all three-dimensional rectangular boxes $1\le B\le C$ and, as a by-product, across all two-dimensional rectangles $B\ge 1$.
 
 # Acknowledgements {#sec.ack .unnumbered}
 

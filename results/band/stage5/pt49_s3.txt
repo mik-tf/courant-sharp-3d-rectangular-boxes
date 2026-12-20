@@ -1,4 +1,5 @@
+shard 3 of 4 at depth 8
 case pt B=12/1 C=33/1 L=145/1 k=18 d=4 states: (1,1,2) (2,3,1) (8,2,1) (10,1,1)
-parameter boxes 415308, certified leaves 207656, FAILED 0
+parameter boxes 104686, certified leaves 52141, FAILED 0
 max certified M = 17 (k = 18), deepest leaf 18, finest N 256
 CERTIFIED: mu <= M_cert < k, NOT Courant sharp

@@ -1,16 +1,21 @@
-# MT-401 build record: sh code/build.sh OUT, run at nice -n 19 on a Linux x86-64 build machine.
-# The runs are small byte-identity samples (pass 6 at depth 6 is not a certificate run);
-# the certificate runs are in results/ and code/box_cert_sample.txt.
-# run at 2026-12-18T15:31:40Z
-cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+# MT-401 zero-libm build record: sh code/build.sh OUT, run at nice -n 19 on a Linux x86-64 build machine.
+# All three C99 tools link zero libm.so.6 (readelf -d), emit zero FMA (objdump -d), and produce byte-identical -O0/-O2 stdout.
+# run at 2026-12-20T08:48:32Z
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+courant3d_pass2_prefilter -O0 readelf libm.so entries: 0
 courant3d_pass2_prefilter -O0 objdump fma instructions: 0
+courant3d_pass2_prefilter -O2 readelf libm.so entries: 0
 courant3d_pass2_prefilter -O2 objdump fma instructions: 0
 courant3d_pass2_prefilter sha256 a665a626304bae1c4d62468cdc328c57cfe89b65804f73dacf30a061fdaa91f1 O0 == O2
+courant3d_pass6_nodal_fk_cert -O0 readelf libm.so entries: 0
 courant3d_pass6_nodal_fk_cert -O0 objdump fma instructions: 0
+courant3d_pass6_nodal_fk_cert -O2 readelf libm.so entries: 0
 courant3d_pass6_nodal_fk_cert -O2 objdump fma instructions: 0
-courant3d_pass6_nodal_fk_cert sha256 2938b1f7e388513557cae42a38bdf264506e49203f725478b3d24bf1db667fd8 O0 == O2
+courant3d_pass6_nodal_fk_cert sha256 19b74f14ab82b654c01e9fa967c21f41022473b993ccbd50ddf3277b34e92053 O0 == O2
+courant3d_pass7_nodal_fk_cert -O0 readelf libm.so entries: 0
 courant3d_pass7_nodal_fk_cert -O0 objdump fma instructions: 0
+courant3d_pass7_nodal_fk_cert -O2 readelf libm.so entries: 0
 courant3d_pass7_nodal_fk_cert -O2 objdump fma instructions: 0
 courant3d_pass7_nodal_fk_cert sha256 8078bf75e07875d4883e4d0c6d2f571ee883017f6e7c9779d2e83ac0eb33c986 O0 == O2
-FMA=0
-result: all certifiers FMA=0 and O0 == O2
+LIBM=0 FMA=0
+result: all certifiers zero-libm, FMA=0 and O0 == O2

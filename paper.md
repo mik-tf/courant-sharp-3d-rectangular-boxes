@@ -2,7 +2,7 @@
 title: "Courant-Sharp Dirichlet Eigenvalues of Three-Dimensional Rectangular Boxes: A Complete Classification with Certified Regions and a Lean 4 Assembly"
 description: "A complete classification of the Courant-sharp Dirichlet eigenvalues of all rectangular boxes in three dimensions, by six explicit families, with certified numerics and a Lean 4 assembly."
 author: "Michaël Perreault"
-date: "2026-12-18"
+date: "2026-12-20"
 format: "article"
 mainfont: "Latin Modern Roman"
 mainfontoptions: "SmallCapsFont=Latin Modern Roman Caps"
@@ -20,11 +20,11 @@ header_title: "Courant-sharp eigenvalues of 3D boxes"
 
 Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
-**Abstract.** An eigenvalue $\lambda_k$ of the Dirichlet Laplacian is Courant-sharp when some eigenfunction of $\lambda_k$, with $k$ the smallest index of $\lambda_k$, has exactly $k$ nodal domains. We classify the Courant-sharp Dirichlet eigenvalues of every rectangular box in $\mathbb{R}^3$. Up to similarity the box is $(0,1)\times(0,b)\times(0,c)$ with $1\ge b\ge c$; with $B=b^{-2}$ and $C=c^{-2}$ the eigenvalues are $\pi^2(m^2+Bn^2+Cp^2)$. We prove that $\pi^2L$ is Courant-sharp if and only if $L=m^2+Bn^2+Cp^2$ for a state $(m,n,p)$ in one of six explicit families: $(m,1,1)$ with $m^2\le 1+3B$; $(1,2,1)$ with $B=1$; $(2,2,1)$, $(3,2,1)$ and $(4,2,1)$ in three bounded windows; and $(1,1,2)$ on the cube. Equivalently, $\pi^2L$ is Courant-sharp if and only if some state at level $L$ is a product state whose index equals $mnp$. Sufficiency is an exact counting lemma. Necessity splits the parameter plane into a needle $B>37$, a slab $C>66B$, a band $8<B\le 37$ and a compact box $1\le B\le 8$, $C\le 66B$. Each region is closed by Faber-Krahn bounds, a small set of nodal domain bounds for degenerate eigenspaces proved here, exact rational sweeps over resonance lines, and two interval nodal certifiers in C99 with an explicit binary64 rounding margin. The cube gives exactly $\lambda_1$ and $\lambda_2$, which agrees with the known result. The logical assembly for rational parameters $B,C$, from the region certificates and the exact counting lemma to the classification, is checked in standalone Lean 4 with no `sorry` and only the standard axioms.
+**Abstract.** An eigenvalue $\lambda_k$ of the Dirichlet Laplacian is Courant-sharp when some eigenfunction of $\lambda_k$, with $k$ the smallest index of $\lambda_k$, has exactly $k$ nodal domains. We classify the Courant-sharp Dirichlet eigenvalues of every rectangular box in $\mathbb{R}^3$. Up to similarity the box is $(0,1)\times(0,b)\times(0,c)$ with $1\ge b\ge c$; with $B=b^{-2}$ and $C=c^{-2}$ the eigenvalues are $\pi^2(m^2+Bn^2+Cp^2)$. We prove that $\pi^2L$ is Courant-sharp if and only if $L=m^2+Bn^2+Cp^2$ for a state $(m,n,p)$ in one of six explicit families: $(m,1,1)$ with $m^2\le 1+3B$; $(1,2,1)$ with $B=1$; $(2,2,1)$, $(3,2,1)$ and $(4,2,1)$ in three bounded windows; and $(1,1,2)$ on the cube. Equivalently, $\pi^2L$ is Courant-sharp if and only if some state at level $L$ is a product state whose index equals $mnp$. Sufficiency is an exact counting lemma. Necessity splits the parameter plane into a needle $B>37$, a slab $C>66B$, a band $8<B\le 37$ and a compact box $1\le B\le 8$, $C\le 66B$. Each region is closed by Faber-Krahn bounds, a small set of nodal domain bounds for degenerate eigenspaces proved here, exact rational sweeps over resonance lines, and two standalone zero-`libm` C99 interval nodal certifiers using hardware SSE2 directed rounding (`FE_UPWARD`), zero fused multiply-add instructions, and byte-identical outputs at `-O0` and `-O2`. The cube gives exactly $\lambda_1$ and $\lambda_2$, which agrees with the known result, and the slab reduction recovers the square and irrational-rectangle results while settling all rational rectangles $B\ge 1$. The logical assembly for rational parameters $B,C$, from the five region hypotheses and the exact counting lemma to the classification, is checked in standalone Lean 4 with no `sorry` and only the standard axioms, while the real-parameter classification rests on the written analytic lemmas, exact rational sweeps, and directed-rounding certifiers. Version 2.0 corrects 1 statement of version 1.0.1; see the Version history.
 
 **Keywords.** Courant nodal domain theorem; Courant-sharp eigenvalues; Dirichlet Laplacian; rectangular box; nodal domains; Faber-Krahn inequality; computer-assisted proof; interval arithmetic; Lean 4.
 
-*Version 1.0.1, 2026-12-18. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
+*Version 2.0, 2026-12-20. DOI: [doi:10.5281/zenodo.25399120](https://doi.org/10.5281/zenodo.25399120). This work is licensed under CC BY 4.0; the accompanying code is MIT-licensed.*
 
 # Introduction {#sec.intro}
 
@@ -39,18 +39,7 @@ Its Dirichlet eigenvalues are $\pi^2L$ with $L=Q(m,n,p)=m^2+Bn^2+Cp^2$, over sta
 \begin{theorem}[classification]\label{thm:A}
 ```
 
-*Let $1\le B\le C$. The Dirichlet eigenvalue $\pi^2L$ of $\Omega_{b,c}$ is Courant-sharp if and only if $L=m^2+Bn^2+Cp^2$ for a state $(m,n,p)$ in one of the following six families:*
-
-| State | Condition | Index $k$ |
-|---|---|---|
-| $(m,1,1)$, $m\ge1$ | $3B\ge m^2-1$ | $m$ |
-| $(1,2,1)$ | $B=1$ | $2$ |
-| $(2,2,1)$ | $B\le 5/3$, $C\ge 1+B$ | $4$ |
-| $(3,2,1)$ | $8/5\le B\le 7/3$, $C\ge (8+3B)/3$ | $6$ |
-| $(4,2,1)$ | $B=3$, $C\ge 8$ | $8$ |
-| $(1,1,2)$ | $B=C=1$ | $2$ |
-
-*In each case the index of $\pi^2L$ is $mnp$ and the product eigenfunction of the state has $mnp$ nodal domains.*
+*Let $1\le B\le C$. The Dirichlet eigenvalue $\pi^2L$ of $\Omega_{b,c}$ is Courant-sharp if and only if $L=m^2+Bn^2+Cp^2$ for a state $(m,n,p)$ in one of the six families: $(m,1,1)$ with $m\ge 1$ and $3B\ge m^2-1$ (index $m$); $(1,2,1)$ with $B=1$ (index $2$); $(2,2,1)$ with $B\le 5/3$ and $C\ge 1+B$ (index $4$); $(3,2,1)$ with $8/5\le B\le 7/3$ and $C\ge (8+3B)/3$ (index $6$); $(4,2,1)$ with $B=3$ and $C\ge 8$ (index $8$); and $(1,1,2)$ with $B=C=1$ (index $2$). In each case the index of $\pi^2L$ is $mnp$ and the product eigenfunction of the state has $mnp$ nodal domains.*
 
 ```{=latex}
 \end{theorem}
@@ -66,11 +55,24 @@ label: PROVED
 \begin{proof}
 ```
 
-Sufficiency is the product lemma and the family lemma of Section 2. Necessity is proved region by region: the needle $B>37$ in Section 4, the slab $C>66B$ in Section 5, the band $8<B\le 37$ in Section 6 and the box $1\le B\le 8$, $C\le 66B$ in Section 7. These four regions cover $1\le B\le C$. In each region every Courant-sharp eigenvalue is shown to have a state that lies below (Definition in Section 2), and the family lemma turns that into the table.
+Sufficiency is the product lemma and the family lemma of Section 2. Necessity is proved region by region: the needle $B>37$ in Section 4, the slab $C>66B$ in Section 5, the band $8<B\le 37$ in Section 6 and the box $1\le B\le 8$, $C\le 66B$ in Section 7. These four regions cover $1\le B\le C$. In each region every Courant-sharp eigenvalue is shown to have a state that lies below (Definition in Section 2), and the family lemma turns that into the six families above.
 
 ```{=latex}
 \end{proof}
 ```
+
+Table 1 collects the six families of Theorem A together with their parameter conditions and Courant indices.
+
+| State | Condition | Index $k$ |
+|---|---|---|
+| $(m,1,1)$, $m\ge1$ | $3B\ge m^2-1$ | $m$ |
+| $(1,2,1)$ | $B=1$ | $2$ |
+| $(2,2,1)$ | $B\le 5/3$, $C\ge 1+B$ | $4$ |
+| $(3,2,1)$ | $8/5\le B\le 7/3$, $C\ge (8+3B)/3$ | $6$ |
+| $(4,2,1)$ | $B=3$, $C\ge 8$ | $8$ |
+| $(1,1,2)$ | $B=C=1$ | $2$ |
+
+: The six Courant-sharp families of rectangular boxes in $\mathbb{R}^3$.
 
 Three consequences are worth stating. On the cube $B=C=1$ only $\lambda_1$ ($L=3$) and $\lambda_2$ ($L=6$) are Courant-sharp, as Helffer and Kiwan showed [HK15]. For thin needles $B>37$ the Courant-sharp eigenvalues are exactly $\pi^2(m^2+B+C)$ with $m^2\le 1+3B$, so their number grows like $\sqrt{3B}$. For flat slabs $C>66B$ the classification reduces to that of the rectangle $(0,1)\times(0,b)$.
 
@@ -547,7 +549,7 @@ Choose $C>\max(66B,\Lambda)$ and put $L=\Lambda+C$. Then $L<1+B+4C$, so by the t
 \end{proof}
 ```
 
-The planar parts of Sections 4, 6 and 7 do not use the slab, so there is no circularity. Earlier work [BH15] classified the square $B=1$ and specific rectangles; Lemma \ref{lem:rect} establishes the classification for every rectangle $B\ge1$. For the square $B=1$ the lemma gives $\Lambda=2$ and $\Lambda=5$, which agrees with Pleijel and with Bérard and Helffer [BH15]. With the family lemma, the slab therefore contributes exactly the families $(m,1,1)$, $(1,2,1)$, $(2,2,1)$, $(3,2,1)$ and $(4,2,1)$ where their conditions hold.
+The planar parts of Sections 4, 6 and 7 do not use the slab, so there is no circularity. In the prior literature on two-dimensional rectangles, Pleijel [Ple56] and Bérard and Helffer [BH15] proved that the Courant-sharp Dirichlet eigenvalues of the square $B=1$ are precisely $\lambda_1$, $\lambda_2$ and $\lambda_4$ ($\Lambda=2,5,8$); Helffer, Hoffmann-Ostenhof and Terracini [HHT09] analyzed irrational rectangles $B\notin\mathbb{Q}$, where every Dirichlet eigenvalue is simple so Courant-sharpness reduces directly to the exact counting condition $k(\Lambda)=mn$; and Bonnaillie-Noël, Helffer and Hoffmann-Ostenhof [BHH09] studied spectral minimal $k$-partitions of rectangles as the aspect ratio varies. Lemma \ref{lem:rect} recovers both the square classification ($\Lambda=2,5,8$, corresponding to $(1,1)$, $(2,1)/(1,2)$ and $(2,2)$) and the irrational-rectangle classification, and closes all rational rectangles $B\in\mathbb{Q}_{\ge 1}$ with degenerate Dirichlet eigenspaces uniformly across $B\ge 1$ via the planar Faber-Krahn cover for $B>B_{R2}$, the separation lemma (Lemma \ref{lem:sep}) on $8<B\le 37$, and the zero-`libm` directed-rounding nodal certifier on $1\le B\le 8$. With the family lemma, the slab therefore contributes exactly the families $(m,1,1)$, $(1,2,1)$, $(2,2,1)$, $(3,2,1)$ and $(4,2,1)$ where their conditions hold.
 
 # Band {#sec.band}
 
@@ -589,7 +591,9 @@ Repeated planar values with $\sigma\ge9$ occur up to the planar Faber-Krahn cuto
 | $48/5$ | $437/5$ | $15$ | $(1,3),(7,2)$ | $14$ ($8$ mixed) |
 | $24$ | $217$ | $24$ | $(1,3),(11,2)$ | $22$ ($12$ mixed) |
 
-Table 1: the four band values closed by the separation lemma. For $n=2$, `results/band/r2d.txt` prints the mixed bound $m+1$; the pure $(m,2)$ state gives $2m$, still strictly below $k$.
+: The four band planar values closed by the separation lemma.
+
+For the two entries with $n=2$, `results/band/r2d.txt` records the mixed bound $m+1$, while the pure $(m,2)$ product state gives $2m$, still strictly below $k$. The separation lemma below establishes both bounds for every planar eigenspace of the form $\{(1,3),(m,n)\}$ with $n\in\{1,2\}$.
 
 ```{=latex}
 \begin{lemma}[separation lemma]\label{lem:sep}
@@ -635,7 +639,7 @@ In $R$ there are $189$ states that can occur. Along each line in the $(B,C)$ pla
 | Pieces | 81817 | 14649 | 2100 | 18479 | 15566 | 23041 | 7982 | | | 0 |
 | Points | 36724 | 1261 | 579 | 1824 | 1274 | 25631 | 5794 | 38 | 6 | 317 |
 
-Table 2: outcomes of the exact sweep of $R$ in the band.
+: Outcomes of the exact sweep of $R$ in the band.
 
 The six Courant-sharp points are $B=C=(M^2-1)/3$ with $M=5,\dots,10$, that is $B=8,35/3,16,21,80/3,33$, at $L=41,178/3,81,106,403/3,166$, with eigenspace $\{(1,1,2),(1,2,1),(M,1,1)\}$ and $k=M$; each has the state $(M,1,1)$ below, in the family $(m,1,1)$. The $317$ open points are closed by the nodal certifier of Section 7. Two examples: $B=8$, $C=35/3$, $L=239/3$, $k=17$, eigenspace $\{(1,2,2),(5,1,2),(6,2,1)\}$, closed with $213$ parameter boxes and bound $16$; and $B=8$, $C=13$, $L=85$, $k=18$, closed with $105$ boxes and bound $17$.
 
@@ -643,7 +647,7 @@ The six Courant-sharp points are $B=C=(M^2-1)/3$ with $M=5,\dots,10$, that is $B
 
 The box is $1\le B\le8$, $B\le C\le 66B$.
 
-**Planar part.** The two-dimensional reduction leaves $513$ repeated planar values for $1\le B\le 8$ up to the planar Faber-Krahn cutoff $\mathrm{cut}_2(B)<250$ (`results/box/r2d7_summary.txt`, `results/box/r2d7.txt`): $495$ close by Faber-Krahn, $8$ are Courant-sharp by the product lemma, and the remaining $10$ are closed by the nodal certifier after lifting them to the box with $p=1$, $C=4\Lambda$ and $L=5\Lambda$ (at this lift every state below $L$ has $p=1$, because $4C=16\Lambda>5\Lambda$, so the box value has the same states and the same index $k$ as the planar value). The Courant-sharp ones are $(B,\Lambda)=(1,5)$, $(8/5,77/5)$, $(5/3,32/3)$, $(7/3,55/3)$, $(8/3,35/3)$, $(3,28)$, $(5,21)$, $(8,33)$. The $10$ certified values are $B=1$ at $\Lambda=10,13,17$, $B=4$ at $\Lambda=20$, $(16/3,91/3)$, $(7,32)$, $(15/8,143/8)$ with $k=7$, $(35/8,323/8)$ with $k=10$, $(6,55)$ with $k=12$ and $(7,64)$ with $k=13$. The last four also close independently by the separation lemma (with $(1,3),(6,2)$ giving bound $2m=12<13$, or $7$ when mixed); Table 3 counts them only once, under the certifier.
+**Planar part.** The two-dimensional reduction leaves $513$ repeated planar values for $1\le B\le 8$ up to the planar Faber-Krahn cutoff $\mathrm{cut}_2(B)<250$ (`results/box/r2d7_summary.txt`, `results/box/r2d7.txt`): $495$ close by Faber-Krahn, $8$ are Courant-sharp by the product lemma, and the remaining $10$ are closed by the nodal certifier after lifting them to the box with $p=1$, $C=4\Lambda$ and $L=5\Lambda$ (at this lift every state below $L$ has $p=1$, because $4C=16\Lambda>5\Lambda$, so the box value has the same states and the same index $k$ as the planar value). The Courant-sharp ones are $(B,\Lambda)=(1,5)$, $(8/5,77/5)$, $(5/3,32/3)$, $(7/3,55/3)$, $(8/3,35/3)$, $(3,28)$, $(5,21)$, $(8,33)$. The $10$ certified values are $B=1$ at $\Lambda=10,13,17$, $B=4$ at $\Lambda=20$, $(16/3,91/3)$, $(7,32)$, $(15/8,143/8)$ with $k=7$, $(35/8,323/8)$ with $k=10$, $(6,55)$ with $k=12$ and $(7,64)$ with $k=13$. The last four also close independently by the separation lemma (with $(1,3),(6,2)$ giving bound $2m=12<13$, or $7$ when mixed); Table 4 counts them only once, under the certifier.
 
 **States with $p\ge2$.** A rational cover of depth $8$ leaves only cells in
 $$R_{\rm low}=\{\,1\le B\le8,\ B\le C\le\tfrac{5305}{192}B,\ L\le\tfrac{2681}{24}B\,\},$$
@@ -653,13 +657,15 @@ with largest level $371$. The exact sweep of $R_{\rm low}$ in $27$ bands tests $
 |---|---|---|
 | Planar values, $1\le B\le8$ | $513$ | $495$ Faber-Krahn, $8$ product lemma (Courant-sharp), $10$ certifier jobs |
 | Sweep of $R_{\rm low}$, open or mid-slice | $440$ items | $376$ certifier jobs (grouped by $(E,k)$) |
-| Certifier jobs (`results/box/jobs.cert`) | $386=376+10$ | $381$ at grid $256$, $12$ levels; $4$ at grid $512$, $16$ levels; $1$ (the cube at $L=14$) at grid $512$, $16$ levels in $6$ shards |
+| Certifier jobs (`results/box/jobs.cert`) | $386=376+10$ | $381$ at grid $256$, $12$ levels; $4$ at grid $512$, $16$ levels; $1$ (the cube at $L=14$) at grid $256$, $20$ levels in $6$ shards |
 
-Table 3: every open point of the box and the one mechanism that closes it. The $386$ jobs are all certified, at both optimization levels O0 and O2.
+: Open cases of the compact box and the mechanism closing each.
+
+All $386$ certifier jobs are certified with zero failed leaves and byte-identical outputs at optimization levels `-O0` and `-O2`.
 
 **Nodal certifier.** Scale the box to $(0,\pi)^3$ and write $v=u/(\sin x\sin y\sin z)=\sum_i a_i f_{m_i}(x)f_{n_i}(y)f_{p_i}(z)$ with $f_m(t)=\sin(mt)/\sin t$, so that $|f_m'|\le\lfloor m^2/2\rfloor$. The coefficient sphere is covered by the faces $a_j=1$, $|a_i|\le1$, refined by adaptive bisection. On each coefficient box an $N^3$ grid assigns each cell the sign $+1$ or $-1$ when an interval enclosure of $v$ excludes zero, and leaves it undecided otherwise. Face-connected cells of one sign lie in one nodal domain. Every other domain lies in a $26$-connected undecided cluster $U_j$ and, by Faber-Krahn, has volume at least $V_{\rm FK}=\frac{4\pi}{3}(\pi/\sqrt L)^3$. Hence
 $$\mu(u)\le M=\#\{\text{sign clusters}\}+\sum_j\big\lfloor \mathrm{vol}(U_j)/V_{\rm FK}\big\rfloor,$$
-and a case is certified when $M\le k-1$ on every coefficient box. The band certifier closes all $317$ open band points. The box certifier (at most $6$ states) closes all $386$ jobs of the box, including the $10$ planar lifts: $381$ at grid $256$ with $12$ refinement levels; the $4$ jobs not certified at grid $256$ are certified at grid $512$ with $16$ levels, namely $(B,C,L)=(3,16,68)$ with $k=18$, $(3,7,35)$ with $k=9$, $(1,15,65)$ with $k=32$, and the lift of $(B,\Lambda)=(7,64)$ with $k=13$; and the cube at $L=14$ with $k=12$ is run directly at grid $512$ with $16$ levels, split into $6$ shards. That is $381+4+1=386$. The outputs at optimization levels O0 and O2 agree.
+and a case is certified when $M\le k-1$ on every coefficient box. The band certifier closes all $317$ open band points. The box certifier (at most $6$ states) closes all $386$ jobs of the box, including the $10$ planar lifts: $381$ at grid $256$ with $12$ refinement levels; the $4$ jobs not certified at grid $256$ are certified at grid $512$ with $16$ levels, namely $(B,C,L)=(3,16,68)$ with $k=18$, $(3,7,35)$ with $k=9$, $(1,15,65)$ with $k=32$, and the lift of $(B,\Lambda)=(7,64)$ with $k=13$; and the cube at $L=14$ with $k=12$ is run at grid $256$ with $20$ levels (reaching finest grid $N=128$), split into $6$ shards. That is $381+4+1=386$. All $386$ jobs produce byte-identical outputs at optimization levels `-O0` and `-O2`.
 
 **The cube.** At $B=C=1$ the result matches [HK15]:
 
@@ -672,9 +678,11 @@ and a case is certified when $M\le k-1$ on every coefficient box. The band certi
 | 12 | 11 | product state $(2,2,2)$, 8 domains |
 | 14 | 12 | certified bound 11 |
 
-Table 4: the first levels of the cube. The level $14$ was split into $6$ shards; the bisection trees have $12618$ coefficient boxes in total, of which $6124$ are leaves, and every leaf is certified with $M\le11$.
+: The first six Dirichlet eigenvalue levels of the unit cube $B=C=1$.
 
-**Floating-point error budget.** Both certifiers are C99 compiled with `-ffp-contract=off -mno-fma -frounding-math`, in binary64 with unit roundoff $u=2^{-53}\approx 1.11\times10^{-16}$. Across all certified jobs (including both the box, with at most $6$ states, mode indices $\le 13$, $mnp\le 33$, $\sum mnp\le 68$ and Courant index $k\le 45$, and the band, with at most $4$ states, mode indices $\le 20$, $mnp\le 34$, $\sum mnp\le 82$ and $k\le 47$), every evaluation satisfies the following a-priori error bound. In `build_1d`, each cell endpoint is widened by $10^{-12}$ (absorbing rounding in $i\pi/N$ and $|\pi_{\rm IEEE}-\pi|<1.3\times10^{-16}$), and $f_m(t)=\sum_{j=0}^{m-1}\cos((m-1-2j)t)$ evaluates $\cos$ only on bounded arguments $|\theta|\le 19(\pi+10^{-12})<60$. Standard binary64 `cos` on $[0,60]$ is accurate within $1\text{ ulp}=2u$ (and even a $1000\text{ ulp}$ margin would contribute $<5\times10^{-12}$); summing $m\le 20$ terms of magnitude $\le 1$ with partial sums $\le m$ adds rounding error at most $m\varepsilon_{\cos}+m^2u<10^{-13}$, plus $<10^{-14}$ from the Lipschitz term $\lfloor m^2/2\rfloor h/2$, before widening each side by $\mathrm{PAD}=10^{-9}$. Every interval product `imul` on magnitudes bounded by $\max mnp=34$ (where each factor has magnitude $\le 34$) incurs rounding error at most $34^2 u<2\times10^{-13}$ before widening by $\mathrm{PAD}=10^{-9}$, and summing $D\le 6$ products of total magnitude $\le 82$ incurs at most $6\cdot 82\,u<6\times10^{-14}$ before a final $\mathrm{PAD}=10^{-9}$ widening. Thus every arithmetic rounding error is at least four orders of magnitude smaller than the $10^{-9}$ padding added at that step. The Faber-Krahn volume cap uses $\pi_{\rm lo}=333/106<\pi$ and multiplies by $(1+10^{-9})$ before taking the floor. The object code contains no fused multiply-add, and the outputs at O0 and O2 are byte-identical. The constant $\pi$ is enclosed in $[333/106,355/113]$ and every decision outside the certifiers uses exact rationals.
+The level $14$ is split into $6$ shards across all six faces of the six-dimensional eigenspace ($607916$ coefficient boxes and $303496$ certified leaves in total, finest grid $N=128$, deepest leaf $20$); every leaf across all six shards is certified with $M\le 11$ and zero failed leaves at both `-O0` and `-O2`, matching Helffer and Kiwan [HK15].
+
+**Zero-`libm` directed-rounding arithmetic.** All three C99 tools (`courant3d_pass2_prefilter.c`, `courant3d_pass6_nodal_fk_cert.c`, and `courant3d_pass7_nodal_fk_cert.c`) are standalone zero-`libm` C99 programs compiled without `-lm` using `-std=c99 -ffp-contract=off -mno-fma -frounding-math -fno-fast-math -fno-builtin`. Rather than relying on round-to-nearest binary64 arithmetic with an a priori padding margin, both nodal certifiers set the x86-64 SSE2 MXCSR rounding mode directly to `FE_UPWARD` via `stmxcsr`/`ldmxcsr` (verified at startup by a hardware rounding self-check) and execute every `+`, `-`, `*`, `/` and `sqrt` through explicit scalar SSE2 instructions (`addsd`, `subsd`, `mulsd`, `divsd`, `sqrtsd`). Lower bounds use exact sign negation (`RD(a+b) = -RU((-a)+(-b))`, `RD(a-b) = -RU(b-a)`, `RD(a*b) = -RU((-a)*b)`, `RD(a/b) = -RU((-a)/b)`, and `RD(sqrt(a)) = RD(a/RU(sqrt(a)))`), with `FE_TONEAREST` temporarily restored around `printf` calls. Each rational input $(B,C,L)$ is enclosed outward from its exact integer numerator and denominator, and exact point checks (`mode == 0`) verify $m^2+Bn^2+Cp^2=L$ in exact 128-bit integer arithmetic. In `build_1d`, each cell $[i\pi/N,(i+1)\pi/N]$ is enclosed outward using the adjacent 53-bit IEEE-754 bounds `0x1.921fb54442d18p+1 < pi < 0x1.921fb54442d19p+1`, and every $\cos((m-1-2j)t)$ term is enclosed purely in directed-rounding interval arithmetic via quadrant reduction modulo the 53-bit enclosure of $\pi/2$ and degree-16/17 Taylor polynomials with exact binary64 factorials $0!\dots 18!$ and rigorous Lagrange remainders $|r|^{18}/18!$ and $|r|^{19}/19!$, combined with the exact Lipschitz bound $|f_m'|\le\lfloor m^2/2\rfloor$ over the maximum subgrid spacing. The Faber-Krahn volume unit $3L^{3/2}/(4\pi N^3\sqrt{BC})$ is bounded strictly above under `FE_UPWARD`, and its integer floor requires no `libm` call. Every compiled binary links only `libc.so.6` (`readelf -d` reports zero `libm.so.6` entries), contains zero fused multiply-add instructions (`objdump -d` reports `FMA=0` at both `-O0` and `-O2`), and yields byte-identical outputs at `-O0` and `-O2` (`cmp -s`). Every decision outside the C99 tools uses exact rational arithmetic with $333/106\le\pi\le 355/113$.
 
 # Lean 4 assembly {#sec.lean}
 
@@ -704,32 +712,37 @@ theorem classification
 
 The structure `Certificates` has five fields, the properties (P1) to (P5) of Theorem M. (P1), the field `productSufficient`, states that a state that lies below gives a Courant-sharp level (the analytic half of the product lemma). (P2) to (P5), the fields `needle` ($37d<b$), `band` ($8d<b\le37d$), `slab` ($66b<c$) and `box` ($b\le8d$, $c\le66b$), state that in each region a Courant-sharp level has a state that lies below. The theorem `certified_cover` proves that the four regions cover every ordered triple. The corollaries are `needle_classification`, `slab_classification` and `cube_classification` (on the cube, exactly $L=3$ or $L=6$), together with `needle_threshold`. The theorem `consistency` exhibits a predicate, `familyCS`, that satisfies all five fields, so the hypotheses are not contradictory.
 
-The Lean development does not formalize Faber-Krahn, the nodal bounds of Section 3 or the certifiers. That each field of `Certificates` holds for the true Courant-sharp predicate is the content of Sections 2 to 7.
+The Lean development does not formalize Faber-Krahn, the nodal bounds of Section 3, the rational sweeps, or the zero-`libm` directed-rounding certifiers, and its main theorem `classification` is stated for rational parameters $B=b/d$, $C=c/d$. That each field of `Certificates` holds for the true Courant-sharp predicate across all real $1\le B\le C$ is established by the written analytic proofs of Sections 2 to 7 together with the exact rational sweeps and directed-rounding certifier runs.
 
-The project builds with `lake build` in about 11 s (16 jobs, no warnings), and `leanchecker --fresh` rechecks every declaration in 152 seconds (measured on the build host on 2026-12-18); both exit with status 0.
+The project builds with `lake build` in under 10 s (16 jobs, no warnings), and `leanchecker --fresh` rechecks every declaration in 75 seconds (measured on the verification host on 2026-12-20); both exit with status 0.
 
 # Closure run and manifest {#sec.closure}
 
-The certifiers were compiled with
+The certifiers were compiled without `-lm` using
 
 ```text
 cc -std=c99 -O2 -ffp-contract=off -mno-fma -frounding-math \
-   -o certf2 code/courant3d_pass7_nodal_fk_cert.c -lm
+   -fno-fast-math -fno-builtin \
+   -o certf2 code/courant3d_pass7_nodal_fk_cert.c
 ```
 
-and the same flags for the band certifier, then rerun at O0 for comparison. The closure run certified every group of Sections 6 and 7 with no failed leaf, and the summary file records, for each group, the verdict, the bound $M$, the index $k$ and the numbers of parameter boxes and leaves at both optimization levels. The digests of the artifacts are:
+and the same flags for `courant3d_pass6_nodal_fk_cert.c` and `courant3d_pass2_prefilter.c`, then verified with `readelf -d` (zero `libm.so.6` entries), `objdump -d` (`FMA=0`), and rerun at `-O0` for byte-identical comparison (`cmp -s`). The closure run certified every group of Sections 6 and 7 with no failed leaf, and the summary file records, for each group, the verdict, the bound $M$, the index $k$ and the numbers of parameter boxes and leaves at both optimization levels. The digests of the artifacts are:
 
 ```text
 code/courant3d_pass6_nodal_fk_cert.c
-  29c380e86c3df5cc32a85f077f1125224e567b4d9cb9e528c93f13eb661d959e
+  8f9edfa2d1fabd422e83209dfa9f8f4a23a0f535af79475fba64837d3deaf97a
 code/courant3d_pass7_nodal_fk_cert.c
-  cd21e6f942b7283d3b4918eb29646af2a06b96eb29ea6fedfcf5696903bd28e7
+  ee243c252302a6d07e399e53362adca222ef86d5c01a7eb8ca4ff99deacee394
+code/courant3d_pass2_prefilter.c
+  f36c2054030655e8bb6217494087ee4a30699285a0376791b8bcf788f19ba74d
 results/box/SHA256SUMS
-  d6acc840636530f9b2532beed065cfac6c93b431cd9128ad4a2fe640fe9afb5f
+  7e9d6f5fbe0c9e99d860057bf0c13e7d75e8c5afe1787095d9d00d8d2b6da0a2
 results/box/jobs.cert
   60084d59293c4e6f509c65e8be99d3bd3d78d3da809734e1d66ad7865c2e403e
 results/box/cert_summary.txt
-  a566da72dd12b1cd6fc3c422b7232686494b4402f2ce9fc30fdc7f82971e8c12
+  ff92035093989e15946514d253407a6e4ea600dbfd1dab81d1ae796150fcc265
+results/band/SHA256SUMS
+  7ba7d7678d87e7afd06004c40d44554402792369fe4e9310c606a7c1ab3c3037
 code/courant3d_pass7.py
   00a19bfe9cbad9cba6fe3fb5d87349091512dc35232b9eb5ddd51bd717b301ef
 code/courant3d_pass6.py
@@ -775,9 +788,12 @@ python3 courant3d_pass7.py r2d7 --bmin 1 --bmax 8 --out r2d7.txt
 python3 courant3d_pass7.py r3s7 --btarget 1 --depth 8 \
    --bcap 8 --out r3s7_d8.txt
 cc -std=c99 -O2 -ffp-contract=off -mno-fma -frounding-math \
-   -o certf courant3d_pass6_nodal_fk_cert.c -lm
+   -fno-fast-math -fno-builtin \
+   -o certf courant3d_pass6_nodal_fk_cert.c
 cc -std=c99 -O2 -ffp-contract=off -mno-fma -frounding-math \
-   -o certf2 courant3d_pass7_nodal_fk_cert.c -lm
+   -fno-fast-math -fno-builtin \
+   -o certf2 courant3d_pass7_nodal_fk_cert.c
+sh build.sh OUTDIR
 cd ../results/needle && sha256sum -c SHA256SUMS
 cd ../band && sha256sum -c SHA256SUMS
 cd ../box && sha256sum -c SHA256SUMS
@@ -789,17 +805,17 @@ The sweeps and certifiers ran on one rack server at low priority with at most 8 
 
 # Prior work {#sec.prior}
 
-Courant's theorem [Cou23; CH53] and Pleijel's finiteness result [Ple56] frame the problem, and nodal partitions are surveyed in [HHT09]. The square was settled by Pleijel and by Bérard and Helffer [BH15], who also treated the equilateral torus and triangle [BH16]. Helffer and Kiwan [HK15] showed that on the cube only $\lambda_1$ and $\lambda_2$ are Courant-sharp, and Léna [Len] treated the three-dimensional square torus. Helffer and Persson Sundqvist treated the ball [HPS] and the Neumann square [HPS14], Gittins and Léna gave bounds for Neumann and Robin problems [GL], and van den Berg and Gittins bounded the number of Courant-sharp Dirichlet eigenvalues [vdBG16]. The present paper extends the cube result to all rectangular boxes, using the same Faber-Krahn mechanism together with nodal bounds for degenerate eigenspaces, exact sweeps and interval certifiers.
+Courant's theorem [Cou23; CH53] and Pleijel's finiteness result [Ple56] frame the problem, and nodal domains and spectral minimal partitions are developed by Helffer, Hoffmann-Ostenhof and Terracini [HHT09], who also treated irrational rectangles (where the Dirichlet spectrum is simple and Courant-sharpness reduces to the product counting condition). Bonnaillie-Noël, Helffer and Hoffmann-Ostenhof [BHH09] investigated spectral minimal partitions of rectangles as the aspect ratio varies. The Dirichlet square ($B=1$, where only $\lambda_1$, $\lambda_2$ and $\lambda_4$ are Courant-sharp) was settled by Pleijel [Ple56] and rigorously completed by Bérard and Helffer [BH15], who also treated the equilateral torus and triangle [BH16]. Helffer and Kiwan [HK15] proved that on the Dirichlet cube only $\lambda_1$ and $\lambda_2$ are Courant-sharp, Léna [Len] treated the three-dimensional square torus, and Bérard, Helffer and Kiwan [BHK20; BHK21] treated the Möbius strip, flat Klein bottles and flat cylinders. Helffer and Persson Sundqvist treated Euclidean balls [HPS] and the Neumann square [HPS14], Band, Bersudsky and Fajman [BBF15] studied Neumann 2-rep-tiles including the $\sqrt{2}$-rectangle, Gittins and Helffer [GH19] and Gittins and Léna [GL] studied Courant-sharp Robin and Neumann eigenvalues, and van den Berg and Gittins [vdBG16] bounded the number of Courant-sharp Dirichlet eigenvalues in terms of geometry. The present paper extends the cube result of [HK15] to all three-dimensional rectangular boxes $1\le B\le C$ and, through the slab reduction, recovers the square and irrational-rectangle classifications while closing all rational rectangles $B\ge 1$ uniformly.
 
 # Concluding remarks {#sec.concluding}
 
-Theorem A covers every rectangular box in $\mathbb{R}^3$ with real side ratios $1\le B\le C$, combining analytic lemmas with open rational-cell covers, monotone bounds, exact piecewise analysis along resonance lines and interval certification. Theorem M formalizes the logical assembly for rational parameters $B=b/d$, $C=c/d$ in Lean 4 from the five region hypotheses (P1) to (P5); the analytic lemmas and the certifiers themselves are verified by the proofs and the closure run described above, not in Lean.
+Theorem A classifies the Courant-sharp Dirichlet eigenvalues of every rectangular box in $\mathbb{R}^3$ with real side ratios $1\le B\le C$, combining analytic lemmas with open rational-cell covers, monotone bounds, exact piecewise analysis along resonance lines and standalone zero-`libm` directed-rounding certification. Theorem M formalizes the logical assembly for rational parameters $B=b/d$, $C=c/d$ in Lean 4 from the five region hypotheses (P1) to (P5); the real-parameter analytic lemmas, rational sweeps and directed-rounding certifiers themselves are verified by the written proofs and the closure run described above, not in Lean.
 
 # Code and data {#sec.code}
 
 The code and data are archived at https://github.com/mik-tf/courant-sharp-3d-rectangular-boxes (DOI: 10.5281/zenodo.25399120). The repository contains:
 
-- `code/`: the scripts and the two certifiers. The file names carry the order in which the scripts were written; their roles are: `courant3d_pass6_nodal_fk_cert.c` and `courant3d_pass7_nodal_fk_cert.c`, the band and box certifiers (Section 3); `courant3d_pass5.py`, the slab check (`slabx`, Section 5) and needle exact covers (`r2x`, `r3s`, Section 4); `courant3d_pass6.py`, the band planar check, cover and sweep (Section 6); `courant3d_pass7.py`, the box sweep and planar values for $1\le B\le 8$ (Section 7); `courant3d_pass2.py` to `courant3d_pass4.py` with `courant3d_pass2_prefilter.c`, the planar certificate (`r2`, Section 4) and earlier sweeps, plus `courant3d_pass4.py window`, a numerical cross-check of the window lemma not used in the proof; `courant3d_pass3_atl_check.py`, a random numerical cross-check of the transverse lemma, also not used in any proof.
+- `code/`: the scripts and the zero-`libm` directed-rounding C99 certifiers. The file names carry the order in which the scripts were written; their roles are: `courant3d_pass6_nodal_fk_cert.c` and `courant3d_pass7_nodal_fk_cert.c`, the band and box certifiers (Section 7); `courant3d_pass5.py`, the slab check (`slabx`, Section 5) and needle exact covers (`r2x`, `r3s`, Section 4); `courant3d_pass6.py`, the band planar check, cover and sweep (Section 6); `courant3d_pass7.py`, the box sweep and planar values for $1\le B\le 8$ (Section 7); `courant3d_pass2.py` to `courant3d_pass4.py` with `courant3d_pass2_prefilter.c`, the planar certificate (`r2`, Section 4) and earlier sweeps, plus `courant3d_pass4.py window`, a numerical cross-check of the window lemma not used in the proof; `courant3d_pass3_atl_check.py`, a random numerical cross-check of the transverse lemma, also not used in any proof.
 - `results/needle/`: the planar certificate (`r2.txt`, `r2x.txt`), the $p\ge2$ needle cover (`r3s37.txt`) and `SHA256SUMS`.
 - `results/slab/`: the slab certificate (`slab_k66.txt`) and the $K=65$ failure record (`slab_k65_fail.txt`).
 - `results/band/`: the band sweep, the open points and the band certifier output, with the manifest `SHA256SUMS`.
@@ -807,6 +823,8 @@ The code and data are archived at https://github.com/mik-tf/courant-sharp-3d-rec
 - `lean/`: the Lean 4 project.
 - `figures/`: the region map and the script that draws it.
 - `intro/`: a companion introduction for a wider audience.
+
+All manifests and pinned digests in `lean/CourantBoxes/Certificates.lean` are verified independently by `python3 -I code/crosscheck_sha.py`.
 
 # Acknowledgements {#sec.acknowledgements .unnumbered}
 
@@ -818,11 +836,19 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 # References {#sec.references .unnumbered}
 
-\setlength{\parskip}{0.5\baselineskip}
+\setlength{\parskip}{0.35\baselineskip}
+
+[BBF15] R. Band, M. Bersudsky, D. Fajman, "Courant-sharp eigenvalues of Neumann 2-rep-tiles", arXiv:1507.03410.
 
 [BH15] P. Bérard, B. Helffer, "Dirichlet eigenfunctions of the square membrane: Courant's property, and A. Stern's and Å. Pleijel's analyses", Springer Proc. Math. Stat. 127 (2015), 69-114; arXiv:1402.6054. https://doi.org/10.1007/978-3-319-17443-3_6
 
 [BH16] P. Bérard, B. Helffer, "Courant-sharp eigenvalues for the equilateral torus, and for the equilateral triangle", Lett. Math. Phys. 106 (2016), 1729-1789; arXiv:1503.00117. https://doi.org/10.1007/s11005-016-0819-9
+
+[BHH09] V. Bonnaillie-Noël, B. Helffer, T. Hoffmann-Ostenhof, "Spectral minimal partitions, Aharonov-Bohm Hamiltonians and application to the case of the rectangle", J. Phys. A: Math. Theor. 42 (2009), 185203. https://doi.org/10.1088/1751-8113/42/18/185203
+
+[BHK20] P. Bérard, B. Helffer, R. Kiwan, "Courant-sharp property for Dirichlet eigenfunctions on the Möbius strip", arXiv:2005.01175.
+
+[BHK21] P. Bérard, B. Helffer, R. Kiwan, "Courant-sharp eigenvalues of compact flat surfaces: Klein bottles and cylinders", arXiv:2007.09219.
 
 [CH53] R. Courant, D. Hilbert, "Methods of Mathematical Physics, Volume I", Interscience, New York, 1953.
 
@@ -830,11 +856,13 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 [dMU21] L. de Moura, S. Ullrich, "The Lean 4 theorem prover and programming language", in: Automated Deduction, CADE 28, Lecture Notes in Computer Science 12699, Springer, 2021, 625-635. https://doi.org/10.1007/978-3-030-79876-5_37
 
+[GH19] K. Gittins, B. Helffer, "Courant-sharp Robin eigenvalues for the square and other planar domains", arXiv:1812.09344.
+
 [GL] K. Gittins, C. Léna, "Upper bounds for Courant-sharp Neumann and Robin eigenvalues", arXiv:1810.09950.
 
 [HHT09] B. Helffer, T. Hoffmann-Ostenhof, S. Terracini, "Nodal domains and spectral minimal partitions", Ann. Inst. H. Poincaré Anal. Non Linéaire 26 (2009), 101-138. https://doi.org/10.1016/j.anihpc.2007.07.004
 
-[HK15] B. Helffer, R. Kiwan, "Dirichlet eigenfunctions on the cube, sharpening the Courant nodal inequality", arXiv:1506.05733.
+[HK15] B. Helffer, R. Kiwan, "Dirichlet eigenfunctions in the cube, sharpening the Courant nodal inequality", in: Functional Analysis and Operator Theory for Quantum Physics, EMS Series of Congress Reports, 2017, 353-371; arXiv:1506.05733. https://doi.org/10.4171/175-1/17
 
 [HPS] B. Helffer, M. Persson Sundqvist, "On nodal domains in Euclidean balls", arXiv:1506.04033.
 
@@ -844,6 +872,12 @@ Claude (Anthropic) and Gemini (Google) were used in December 2026, under the aut
 
 [Ple56] Å. Pleijel, "Remarks on Courant's nodal line theorem", Comm. Pure Appl. Math. 9 (1956), 543-550. https://doi.org/10.1002/cpa.3160090324
 
-[vdBG16] M. van den Berg, K. Gittins, "On the number of Courant-sharp Dirichlet eigenvalues", J. Spectral Theory 6 (2016), 735-745; arXiv:1602.08376.
+[vdBG16] M. van den Berg, K. Gittins, "On the number of Courant-sharp Dirichlet eigenvalues", J. Spectral Theory 6 (2016), 735-745; arXiv:1602.08376. https://doi.org/10.4171/JST/139
 
-\newpage
+# Version history {#sec.version-history .unnumbered}
+
+**Version 2.0 (20 December 2026).** Upgraded all three C99 tools (`courant3d_pass2_prefilter.c`, `courant3d_pass6_nodal_fk_cert.c`, `courant3d_pass7_nodal_fk_cert.c`) from padded binary64 arithmetic with `libm` to standalone zero-`libm` hardware SSE2 directed-rounding (`FE_UPWARD` via MXCSR `stmxcsr`/`ldmxcsr`) interval enclosures with zero `libm.so.6` linkage (`readelf -d`), zero fused multiply-add instructions (`objdump -d`, `FMA=0`), and byte-identical `-O0` and `-O2` outputs across all regenerated closure transcripts; corrected the remark following Lemma \ref{lem:rect} for the two-dimensional square $B=1$ from $\Lambda=2,5$ to $\Lambda=2,5,8$ ($\lambda_1,\lambda_2,\lambda_4$, matching Theorem A, Pleijel [Ple56], and Bérard and Helffer [BH15]); expanded the two-dimensional rectangle prior-art discussion with verified citations ([HHT09; BHH09; BBF15; GH19; BHK20; BHK21] and published DOIs for [HK15; vdBG16]) distinguishing recovered results (square and irrational rectangles) from the uniform closure of rational rectangles; updated the Lean 4 digest pins and re-verified `lake build` and `leanchecker --fresh`; and brought table captions, display-to-prose spacing, and closing structure into compliance.
+
+**Version 1.0.1 (18 December 2026).** Added the archived Zenodo DOI (`10.5281/zenodo.25399120`) to the metadata and manuscript header.
+
+**Version 1.0 (18 December 2026).** Initial public release.

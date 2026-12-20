@@ -1,8 +1,8 @@
+49 s0|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+49 s1|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+49 s2|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+49 s3|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+217 s0|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 217 s1|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 217 s2|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 217 s3|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-217 s0|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-317 s2|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-317 s0|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-317 s1|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-317 s3|CERTIFIED: mu <= M_cert < k, NOT Courant sharp

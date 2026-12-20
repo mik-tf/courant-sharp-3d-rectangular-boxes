@@ -1,7 +1,0 @@
-47|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-48|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-49|NOT CERTIFIED
-214|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-215|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-216|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-217|NOT CERTIFIED

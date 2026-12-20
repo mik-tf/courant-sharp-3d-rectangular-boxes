@@ -11,6 +11,6 @@ FAIL depth 14 N 256 M 28 (clusters 24, undecided FK cap 4.791) w = [0.000000,0.0
 FAIL depth 14 N 256 M 28 (clusters 24, undecided FK cap 4.791) w = [0.000000,0.062500] [0.000000,0.062500] [1.000000,1.000000] [-0.125000,0.000000]
 FAIL depth 14 N 256 M 28 (clusters 24, undecided FK cap 4.664) w = [0.000000,0.062500] [0.000000,0.062500] [1.000000,1.000000] [0.000000,0.125000]
 FAIL depth 14 N 256 M 28 (clusters 20, undecided FK cap 8.193) w = [0.000000,0.062500] [0.875000,0.937500] [1.000000,1.000000] [0.875000,1.000000]
-parameter boxes 63596, certified leaves 31788, FAILED 12
+parameter boxes 63588, certified leaves 31784, FAILED 12
 max certified M = 28 (k = 28), deepest leaf 14, finest N 256
 NOT CERTIFIED

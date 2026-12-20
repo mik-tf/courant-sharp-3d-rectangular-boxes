@@ -1,9 +1,10 @@
-"""Rebuild the box certifier at O0 and O2 and rerun a sample of closure jobs.
+"""Rebuild the zero-libm box certifier at O0 and O2 and rerun a sample of closure jobs.
 
 Run from the repository root: python3 -I <paper>/code/box_cert_sample.py OUTDIR
-Each sampled job runs at the default settings -1 32 256 12. The script checks that
-the O0 and O2 outputs are byte-identical, that each job is CERTIFIED with no failed
-leaf, and that max M, k and the box and leaf counts match results/box/cert_summary.txt.
+Each sampled job runs at the default settings -1 32 256 12. The script checks zero
+libm linkage (readelf -d), zero FMA instructions (objdump -d), that the O0 and O2
+outputs are byte-identical, that each job is CERTIFIED with no failed leaf, and that
+max M, k and the box and leaf counts match results/box/cert_summary.txt.
 """
 import os, re, subprocess, sys
 
@@ -13,7 +14,7 @@ SRC = os.path.join(HERE, "courant3d_pass7_nodal_fk_cert.c")
 JOBS = os.path.join(PAPER, "results", "box", "jobs.cert")
 SUMMARY = os.path.join(PAPER, "results", "box", "cert_summary.txt")
 SAMPLE = [1, 3, 7]
-FLAGS = ["-std=c99", "-ffp-contract=off", "-mno-fma", "-frounding-math"]
+FLAGS = ["-std=c99", "-ffp-contract=off", "-mno-fma", "-frounding-math", "-fno-fast-math", "-fno-builtin"]
 
 
 def main():
@@ -22,7 +23,13 @@ def main():
     bins = {}
     for lvl in ("O0", "O2"):
         b = os.path.join(out, "cert" + lvl)
-        subprocess.run(["cc", "-" + lvl] + FLAGS + ["-o", b, SRC, "-lm"], check=True)
+        subprocess.run(["cc", "-" + lvl] + FLAGS + ["-o", b, SRC], check=True)
+        rd = subprocess.run(["readelf", "-d", b], capture_output=True, text=True, check=True).stdout
+        if "libm.so" in rd:
+            raise SystemExit(f"FATAL: {b} links libm.so")
+        od = subprocess.run(["objdump", "-d", b], capture_output=True, text=True, check=True).stdout
+        if re.search(r"\bv?fn?m(?:add|sub)[0-9a-z]*", od, re.I):
+            raise SystemExit(f"FATAL: {b} contains FMA instructions")
         bins[lvl] = b
     jobs = open(JOBS).read().splitlines()
     summ = {}

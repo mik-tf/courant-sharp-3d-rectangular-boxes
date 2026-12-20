@@ -1,73 +1,73 @@
+1|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 11|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 22|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 23|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 38|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+47|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+48|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+49|NOT CERTIFIED
 59|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+60|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 64|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 72|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-60|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 91|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 92|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 96|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 97|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-121|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 98|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-136|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+121|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 129|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+136|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 137|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 138|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-167|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-1|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-177|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-168|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 156|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-190|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-179|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-191|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+167|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+168|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+177|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 178|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-193|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+179|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 185|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+190|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+191|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+193|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 194|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 206|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 213|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-47|
-48|
-49|
+214|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+215|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+216|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+217|NOT CERTIFIED
 232|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+234|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 239|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 240|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-234|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 241|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 242|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-245|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 244|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-214|
-215|
-216|
-259|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-258|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-279|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-278|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-280|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-217|
-250|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+245|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 246|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-288|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-287|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-296|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-290|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-281|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-297|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-289|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-298|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-299|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+250|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+258|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+259|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 264|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-300|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+278|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+279|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+280|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+281|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 282|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 283|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+287|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+288|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+289|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+290|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+296|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+297|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+298|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+299|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+300|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+301|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+302|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 307|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
 308|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-301|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
-302|
-316|
-317|
+316|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
+317|CERTIFIED: mu <= M_cert < k, NOT Courant sharp
